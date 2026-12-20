@@ -6,53 +6,44 @@
     <title>Formula 1 | Parts</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='parts.css') }}">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/parts.css">
 </head>
 <body>
 
-    <!-- ВЕРХНИЙ БАННЕР -->
     <header class="top-banner">
         <div class="left-logo-container">
-            <img src="{{ url_for('static', filename='img/f1_logo.png') }}" alt="F1 Logo" class="logo">
+            <img src="/static/img/f1_logo.png" alt="F1 Logo" class="logo">
         </div>
         <div class="banner-text">Parts</div>
-        <img src="{{ url_for('static', filename='img/redbull_logo.png') }}" alt="Red Bull" class="right-logo">
+        <img src="/static/img/redbull_logo.png" alt="Red Bull" class="right-logo">
     </header>
 
-    <!-- КНОПКА МЕНЮ -->
     <button class="open-btn" onclick="toggleMenu()">☰ </button>
 
-    <!-- БОКОВОЕ МЕНЮ -->
     <div class="sidebar" id="mySidebar">
         <button class="close-btn" onclick="toggleMenu()">×</button>
-        <a href="/"><img src="{{ url_for('static', filename='img/icon_f1.png') }}" class="menu-icon"> History</a>
-        <a href="/parts"><img src="{{ url_for('static', filename='img/icon_car.png') }}" class="menu-icon"> Parts</a>
-        <a href="/pilots"><img src="{{ url_for('static', filename='img/icon_helmet.png') }}" class="menu-icon"> Pilots</a>
-        <a href="/treck"><img src="{{ url_for('static', filename='img/icon_track.png') }}" class="menu-icon"> Tracks</a>
+        <a href="/"><img src="/static/img/icon_f1.png" class="menu-icon"> History</a>
+        <a href="/parts"><img src="/static/img/icon_car.png" class="menu-icon"> Parts</a>
+        <a href="/pilots"><img src="/static/img/icon_helmet.png" class="menu-icon"> Pilots</a>
+        <a href="/treck"><img src="/static/img/icon_track.png" class="menu-icon"> Tracks</a>
     </div>
 
-    <!-- МАШИНА В РАЗРЕЗЕ -->
     <div class="parts-container">
-        <img src="{{ url_for('static', filename='img/cutaway.png') }}" alt="F1 Car Cutaway" class="cutaway-img" id="partImage">
+        <img src="/static/img/cutaway.png" alt="F1 Car Cutaway" class="cutaway-img" id="partImage">
     </div>
 
-    <!-- ВВОДНАЯ ПЛАШКА СЛЕВА СНИЗУ -->
     <div class="intro-box-bottom">
         <h3>Anatomy of an F1 Car</h3>
         <p>Formula 1 is the pinnacle of engineering. Every element of the car is designed for maximum speed, safety, and aerodynamics. Select a part on the right to learn more about it.</p>
     </div>
 
-    <!-- КНОПКА ВОЗВРАТА -->
     <button class="reset-btn" id="resetBtn" onclick="resetView()">❮ BACK TO OVERVIEW</button>
 
-        <!-- БЛОК С КНОПКАМИ И ТЕКСТОМ СПРАВА -->
     <div class="parts-info-panel">
         
-        <!-- Большая плашка с текстом -->
         <div class="part-text-box">
             
-            <!-- Текст для Двигателя (Активный по умолчанию) -->
             <div class="part-text-content active" id="text-engine">
                 <h2>Engine</h2>
                 <p>A modern Formula 1 power unit is a 1.6-litre turbocharged V6 producing around 550 kW (~750 hp) on its own — and over 1,000 hp with its electric systems. Max engine speed: 15,000 rpm; turbocharger: up to 125,000 rpm; fuel injection: 500 bar; compression ratio: 18:1.
@@ -62,7 +53,6 @@ Everything is squeezed under one brutal limit: fuel flow capped at 100 kg per ho
 From 2026 the formula changed: the complex MGU-H is gone, the electric MGU-K jumps from 120 kW to 350 kW (~470 hp), making roughly a 50/50 split between petrol and electric power. Fuel is now 100% sustainable, cars dropped 30 kg to a 768 kg minimum, and per-lap recovery rises to 8.5 MJ. Still about 1,000 horsepower — but half of it from electrons.</p>
             </div>
 
-            <!-- Текст для Аэродинамики -->
             <div class="part-text-content" id="text-aero">
                 <h2>Aerodynamics</h2>
                 <p>The car is an inverted aircraft: the wings don’t lift it, they press it against the asphalt. At 200 km/h, the downforce is equal to the car’s weight (~800 kg); at 300 km/h, it’s three times greater (~2.4 tons). The car would “stick” to the ceiling at speeds above 130–140 km/h.
@@ -70,13 +60,11 @@ From 2026 the formula changed: the complex MGU-H is gone, the electric MGU-K jum
 Key dates: 1968 — the first aerodynamic wings; 1977–1978 — Lotus 78/79 and the ground effect (bottom suction), which was banned in 1982; 2022 — the effect was reintroduced via smooth channels in the underbody. A car in “dirty” air loses up to 40–50% of its downforce — hence the DRS, which provides an additional 10–15 km/h on the straight since 2011.</p>
             </div>
 
-            <!-- Текст для Шин -->
             <div class="part-text-content" id="text-tires">
                 <h2>Tires</h2>
                 <p>The supplier since 2011 is Pirelli. Five slicks from C1 to C5 plus two rain tires; three compounds are selected for the race: white Hard, yellow Medium, red Soft. Intermediate (green stripe) channels ~30 liters of water per second, full‑rain (blue) — ~85 liters. The driver is given 13 sets of dry tires (2 Hard, 3 Medium, 8 Soft). The two‑compound rule guarantees at least one pit stop: you need to drive on two different compounds. Soft lasts 10–20 laps, hard lasts longer but requires warming up. Since 2022, the wheels are 18‑inch, and from 2026 they’ll be even narrower: 280/705 R18 at the front and 375/710 R18 at the rear.</p>
             </div>
 
-            <!-- Текст для Коробки -->
             <div class="part-text-content" id="text-gearbox">
                 <h2>Gearbox</h2>
                 <p>A modern F1 gearbox is semi-automatic, with no clutch pedal at all. Drivers shift with paddles behind the wheel in about 20–40 milliseconds — faster than a blink — while the clutch itself lives as two small paddles on the steering wheel. In normal driving the clutch never disengages; the only manual moment is balancing its bite point at the start, which is why cars sometimes stall on the grid.
@@ -86,7 +74,6 @@ Since 2014, the rules allow a maximum of 8 forward gears plus reverse, and the g
 The carbon-fibre casing weighs just 40–60 kg while channeling over 1,000 Nm of torque from the hybrid power unit. Gear ratios are chosen months before the season, and a wrong choice can ruin a whole weekend: tenth-of-a-second mistakes per lap add up fast. Invisible when it works, decisive when it doesn't.</p>
             </div>
 
-            <!-- Текст для Подвески -->
             <div class="part-text-content" id="text-suspension">
                 <h2>Suspension</h2>
                 <p>Double wishbone layout on all four wheels, no coil springs — torsion bars plus rockers and dampers. Two philosophies: pushrod (cleaner aero, easier to service) and pullrod (lower centre of gravity); in 2025 Ferrari ran pull-rod on both axles, Red Bull pull-rod front / push-rod rear.
@@ -96,7 +83,6 @@ Key dates: active suspension powered Williams to the 1992 title and was banned f
 The physics: grip depends on a stable aero platform — the floor works only at millimetre-level ride heights, so the suspension is stiff to stop pitching and rolling. Wheel travel is halved by lever geometry: 10 mm at the wheel ≈ 5 mm spring compression. It's not built for comfort — it's built to keep the floor suction alive.</p>
             </div>
 
-            <!-- Текст для Тормозов -->
             <div class="part-text-content" id="text-brakes">
                 <h2>Brakes</h2>
                 <p>Carbon-carbon discs work at 600–1000 °C, peaking at 1200 °C — a cold disc barely brakes, an overheated one disintegrates. Each disc has 1,000+ cooling holes, weighs about 1 kg, and is 28–32 mm thick; it lasts exactly one race weekend.
@@ -106,9 +92,8 @@ Pedal force reaches 150 kg, deceleration up to 5g: from 300 km/h the car stops i
 The rear brakes are hybrid: the MGU-K harvests up to 2 MJ per lap, and brake-by-wire blends mechanical braking with electric regeneration so the battery charges without jolts. Braking is where the invisible aero grip is spent hardest — and where physics leaves no margin.</p>
             </div>
 
-        </div> <!-- Закрывается part-text-box -->
+        </div>
 
-        <!-- Кнопки переключения -->
         <div class="part-buttons">
             <button class="part-btn active" onclick="showPart('engine', this)">Engine</button>
             <button class="part-btn" onclick="showPart('aero', this)">Aero</button>
@@ -118,10 +103,8 @@ The rear brakes are hybrid: the MGU-K harvests up to 2 MJ per lap, and brake-by-
             <button class="part-btn" onclick="showPart('brakes', this)">Brakes</button>
         </div>
 
-    </div> <!-- Закрывается parts-info-panel -->
+    </div>
 
-    
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="/static/script.js"></script>
 </body>
 </html>
