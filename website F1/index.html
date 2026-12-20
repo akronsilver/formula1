@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="top-banner">
+        <div class="left-logo-container">
+            <img src="/static/img/f1_logo.png" alt="F1 Logo" class="logo">
+        </div>
+        <div class="banner-text">History</div>
+        <img src="/static/img/redbull_logo.png" alt="Red Bull" class="right-logo">
+    </header>
+
+    <button class="open-btn" onclick="toggleMenu()">☰ </button>
+
+    <div class="sidebar" id="mySidebar">
+        <button class="close-btn" onclick="toggleMenu()">×</button>
+        <a href="/"><img src="/static/img/icon_f1.png" class="menu-icon"> History</a>
+        <a href="/parts"><img src="/static/img/icon_car.png" class="menu-icon"> Parts</a>
+        <a href="/pilots"><img src="/static/img/icon_helmet.png" class="menu-icon"> Pilots</a>
+        <a href="/treck"><img src="/static/img/icon_track.png" class="menu-icon"> Tracks</a>
+    </div>
+
+    <div class="car-container">
+        <img src="/static/img/redbull.png" alt="F1 Car" class="car" id="mainCar">
+    </div>
+
+    <div class="slides-container" id="slide1">
+        <div class="info-box top-left">
+            <h3>The appearance of formula </h3>
+            <p>Formula 1 appeared in 1950 at the Silverstone circuit, where Giuseppe Farina became the first champion. The era was set by five‑time champion Juan Manuel Fangio, then came the times of Jim Clark and the revolution with the engine behind the driver’s back.
+
+The 1970s brought turbo engines and the Lauda–Hunt drama, and the 1980s brought the great duel between Senna and Prost. After Senna’s death in 1994, the sport dramatically changed its approach to safety, and Michael Schumacher took the throne: five consecutive titles with Ferrari from 2000 to 2004. Lewis Hamilton matched his record of seven championships, but in 2021 and later, the main contenders became Max Verstappen and Lando Norris, who won the 2025 championship by just two points.</p>
+        </div>
+        <div class="info-box top-right">
+            <h3>Race categories</h3>
+            <p><strong>--Formula 1:</strong> The highest class: the most powerful and technologically advanced single-seater cars, world championship.</p>
+            <p><strong>--Formula 2:</strong> An intermediate step before Formula 1. Here, too, there are single-seater cars, but with less powerful engines (about 620 hp); Mecachrome turbo engines and the DRS system are often used. Many drivers make it to Formula 1 via Formula 2.</p>
+            <p><strong>--Formula 3:</strong> An even lower level. It is often built according to the monoclass principle: unified chassis (for example, Dallara) and standardized engines are used. The power is about 380 hp.</p>
+            <p><strong>--Formula 4:</strong> One of the initial stages for young pilots. There is also a monoclass here: identical cars (Tatuus chassis, Abarth engines), power of the order of 160-180 hp.</p>
+        </div>
+        <div class="info-box bottom-left">
+            <h3>rules and regulations</h3>
+            <p>In Formula 1, two documents govern the sport: the sporting regulations, under which the championship operates, and the technical regulations, which are used to build the cars.
+
+The season consists of weekends: practice sessions, qualifying on Saturday, and the race on Sunday, sometimes with a sprint. Qualifying takes place in three stages, from which only the top ten drivers advance to the final segment. In the race, the first ten finishers receive points — from 25 for a win to 1 for the tenth position, plus two championships: the drivers’ individual title and the Constructors’ Championship. The race lasts about 305 kilometers; refueling during the race is prohibited, and at least two types of tires must be used during the race.
+
+ FIA stewards monitor rule violations: penalties range from a five‑second penalty during a pit stop to disqualification for dangerous driving. A car that has been recently repaired after qualifying must not be touched without permission — the “park farm” mode is in effect. Each team is allocated a strictly limited number of engines and other components for the season, and spending is capped by a budget ceiling — approximately 215 million dollars.</p>
+        </div>
+        <div class="info-box bottom-right">
+            <h3>golden eras</h3>
+            <p>Fans and historians usually name five golden eras of Formula 1. It all started with Fangio: in the 1950s, the Argentine won title after title, and his five crowns remained a record for half a century. Then came the time of engineering audacity — Colin Chapman’s Lotus in the 1960s and 1970s invented the future of racing: an engine behind the driver, wings, the “ground effect”. It was a heroic and brutal era: Clark, Stewart, Lauda and Hunt shone, but they also perished, and it was then that modern safety was born.</p>
+        </div>
+    </div>
+
+    <div class="slides-container hidden-slide" id="slide2">
+        <div class="info-box top-left">
+            <h3>formula I and Russia</h3>
+            <p>Russia entered Formula 1 late, but with great flair. In 2010, Vitaly Petrov became the first Russian driver in the series, and in 2011 he made it onto the podium in Abu Dhabi. He was followed by Daniil Kvyat, who made it onto the podium at the 2019 German Grand Prix. Since 2014, the Russian Grand Prix has been held in Sochi on the Olympic track, where Hamilton, Bottas, and Verstappen have all won. In 2022, the contract with the promoter was terminated: there have been no Russian races since then, and Mazepin, who made his debut in 2021 for Haas, lost his place in the team. Now the compatriots are competing in lower series — Formula 2 and Formula 3.</p>
+        </div>
+        <div class="info-box top-right">
+            <h3>women in formula I</h3>
+            <p>Over 75 years, only five women have started in the Grand Prix. The first, in 1958, was the Italian Maria Teresa de Filippis, and the most successful was Lella Lombardi: in Spain in 1975, she scored half a point — the only women’s points in the series’ history. The last one remains Giovanna Amati, who competed in 1992 for the now‑defunct Brabham.
+
+Today, women are being brought back through the F1 Academy series, and they have long held key roles outside the cockpit: Laura Müller is the first-ever race engineer for an F1 driver, and Hannah Schmitz is behind the Red Bull strategy — that is, she’s the one behind Verstappen’s titles.</p>
+        </div>
+        <div class="info-box bottom-left">
+            <h3>Business people</h3>
+            <p>Business people: those who turned racing into an empire
+The sport reached its true scale under Bernie Ecclestone: he secured collective broadcasting rights from TV companies and turned amateur racing into a global media empire. In 2017, his empire was bought by Liberty Media, which bet on the series “Race to Survival” on Netflix — and the cost of starting spots surged from $800 million to billions. A separate layer is the sponsors: tobacco brands funded half of the budgets for decades until regulations pushed them out; today, Aramco and high‑tech brands are driving the scene, entering the sports world for the sake of a “green” image.</p>
+        </div>
+        <div class="info-box bottom-right">
+            <h3>The Ghost of the Green Hell</h3>
+            <p>This is a myth. Old mechanics used to say that on the Nürburgring, among its twenty-two kilometres of forest corners, a spirit rides — a motorcyclist in a faded leather jacket. He appears, they say, before the most dangerous bends, as if warning: someone else will die here. In 1968, drivers swore they had seen him a week before one of their number was killed — and ever since, racers passing that corner ease off the throttle for a second. Not out of fear — out of respect.</p>
+        </div>
+    </div>
+
+    <div class="slides-container hidden-slide" id="slide3">
+        <div class="info-box top-left">
+            <h3>Заголовок 1 (Эпоха 3)</h3>
+            <p>Здесь будет текст для третьей эпохи.</p>
+        </div>
+        <div class="info-box top-right">
+            <h3>Заголовок 2 (Эпоха 3)</h3>
+            <p>Здесь будет текст для третьей эпохи.</p>
+        </div>
+        <div class="info-box bottom-left">
+            <h3>Заголовок 3 (Эпоха 3)</h3>
+            <p>Здесь будет текст для третьей эпохи.</p>
+        </div>
+        <div class="info-box bottom-right">
+            <h3>Заголовок 4 (Эпоха 3)</h3>
+            <p>Здесь будет текст для третьей эпохи.</p>
+        </div>
+    </div>
+
+    <button class="arrow-btn left-arrow" onclick="prevSlide()">❮</button>
+    <button class="arrow-btn right-arrow" onclick="nextSlide()">❯</button>
+
+    <audio id="bgMusic" src="/static/song.mp3/fon.mp3" loop></audio>
+    <script src="/static/script.js"></script>
+</body>
+</html>

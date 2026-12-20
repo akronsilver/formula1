@@ -1,0 +1,289 @@
+/* --- ФОН СТРАНИЦЫ --- */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+    height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.92)), url('img/pilots_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-color: #000;
+}
+
+/* --- ФОТО ПИЛОТА (СПРАВА) --- */
+.pilot-photo-container {
+    position: absolute;
+    bottom: 0; 
+    right: 5%; 
+    height: 90vh; 
+    z-index: 5;
+    transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+.pilot-main-photo {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.9));
+    animation: slideInRight 1.5s ease-out forwards;
+}
+
+@keyframes slideInRight {
+    0% { transform: translateX(100vw); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+/* --- ЦЕНТРАЛЬНЫЙ ТЕКСТ --- */
+.pilot-center-text {
+    position: absolute;
+    top: 50%;
+    left: 40%; 
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    width: 100%; 
+    opacity: 0;
+    animation: fadeInText 1.5s ease-out forwards; 
+}
+
+@keyframes fadeInText {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.pilot-center-text h2 {
+    color: #ffffff;
+    font-family: 'Racing Sans One', sans-serif;
+    font-size: 40px; 
+    margin: 0;
+    text-transform: uppercase;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.pilot-center-text p {
+    color: #e10600;
+    font-family: sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    font-weight: bold;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+/* --- КАРУСЕЛЬ ИМЕН ПОД ИМЕНЕМ --- */
+.pilot-bottom-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    z-index: 20;
+}
+
+.names-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px; 
+    width: 250px; 
+}
+
+.center-name {
+    color: rgba(255, 255, 255, 0.4); 
+    font-family: 'Racing Sans One', sans-serif;
+    font-size: 13px; 
+    letter-spacing: 2px;
+    text-align: center;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.side-name {
+    color: rgba(255, 255, 255, 0.1); 
+    font-family: sans-serif;
+    font-size: 8px; 
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    width: 60px; 
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.arrow-btn-pilots {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.2);
+    border: none;
+    font-size: 18px; 
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    animation: arrowAppear 1s ease-out 2s forwards; 
+}
+
+@keyframes arrowAppear {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 0.6; transform: translateY(0); }
+}
+
+.arrow-btn-pilots:hover {
+    color: #e10600; 
+    transform: scale(1.2); 
+    opacity: 1 !important;
+}
+
+/* --- 4 ПЛАШКИ --- */
+.old-style-box {
+    position: absolute;
+    background-color: #000000; 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95);
+    padding: 12px 15px; 
+    color: #e3d5c8; 
+    font-family: sans-serif;
+    z-index: 10;
+    border-radius: 4px; 
+    width: 315px; 
+    box-sizing: border-box; 
+    line-height: 1.3;
+    height: 130px; 
+    overflow-y: auto;
+    
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out, border-color 0.4s ease-in-out, opacity 0.4s ease-in-out;
+    opacity: 0;
+    animation: fadeInBoxes 1s ease-out 1.5s forwards; 
+}
+
+@keyframes fadeInBoxes {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.old-style-box:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 0 35px rgba(225, 6, 0, 0.4); 
+    border-color: rgba(255, 255, 255, 0.8); 
+}
+
+.old-style-box h3 {
+    margin: 0 0 5px 0; 
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff; 
+    transition: color 0.3s ease;
+}
+
+.old-style-box:hover h3 {
+    color: #e10600;
+}
+
+.old-style-box p {
+    margin: 0;
+    font-size: 12.5px; 
+    font-weight: 500;
+    color: #e3d5c8; 
+    line-height: 1.4;
+}
+
+/* --- ТОЧНЫЕ ПОЗИЦИИ ПЛАШЕК --- */
+.top-box {
+    top: 10%;
+    left: calc(40% - 157px); 
+}
+
+.bottom-box {
+    bottom: 10%;
+    left: calc(40% - 157px);
+}
+
+.left-box {
+    top: calc(50% - 65px); 
+    left: 2%; 
+}
+
+.right-box {
+    top: calc(50% - 65px);
+    right: 23%; 
+}
+
+/* --- ЧЕРНЫЙ СКРОЛЛБАР --- */
+.old-style-box::-webkit-scrollbar { width: 6px; }
+.old-style-box::-webkit-scrollbar-track { background: #000; }
+.old-style-box::-webkit-scrollbar-thumb { background: #222; border-radius: 4px; }
+.old-style-box::-webkit-scrollbar-thumb:hover { background: #444; }
+
+/* --- АНИМАЦИИ ПЕРЕЛЕТА ПЛАШЕК ПО КРУГУ --- */
+.slide-cw-1 { animation: arc1 1s ease-in-out forwards !important; }
+.slide-cw-2 { animation: arc2 1s ease-in-out forwards !important; }
+.slide-cw-3 { animation: arc3 1s ease-in-out forwards !important; }
+.slide-cw-4 { animation: arc4 1s ease-in-out forwards !important; }
+
+@keyframes arc1 {
+    0% { transform: translate(0, 0); opacity: 1; }
+    50% { transform: translate(150px, -50px) scale(0.9); opacity: 0; } 
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes arc2 {
+    0% { transform: translate(0, 0); opacity: 1; }
+    50% { transform: translate(50px, 150px) scale(0.9); opacity: 0; } 
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes arc3 {
+    0% { transform: translate(0, 0); opacity: 1; }
+    50% { transform: translate(-150px, 50px) scale(0.9); opacity: 0; } 
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes arc4 {
+    0% { transform: translate(0, 0); opacity: 1; }
+    50% { transform: translate(-50px, -150px) scale(0.9); opacity: 0; } 
+    100% { transform: translate(0, 0); opacity: 1; }
+}
+
+@media screen and (max-width: 768px) {
+    /* Пилот — меньше, справа */
+    .pilot-photo-container {
+        right: -20%;
+        height: 55vh;
+        bottom: 0;
+    }
+
+    /* Центральный текст — выше */
+    .pilot-center-text {
+        top: 30%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+    }
+    .pilot-center-text h2 { font-size: 22px; }
+    .pilot-center-text p { font-size: 10px; letter-spacing: 2px; }
+
+    /* Карусель под именем */
+    .pilot-bottom-carousel { margin-top: 6px; gap: 4px; }
+    .names-container { width: 160px; gap: 4px; }
+    .center-name { font-size: 8px; }
+    .side-name { font-size: 5px; width: 40px; }
+    .arrow-btn-pilots { font-size: 12px; }
+
+    /* Плашки — все вниз, в два ряда */
+    .old-style-box {
+        width: 44vw;
+        height: 80px;
+        padding: 6px 8px;
+    }
+    .old-style-box h3 { font-size: 10px; }
+    .old-style-box p { font-size: 8px; line-height: 1.2; }
+
+    .top-box { top: auto; bottom: 100px; left: 3%; }
+    .right-box { top: auto; bottom: 100px; right: 3%; }
+    .bottom-box { bottom: 10px; left: 3%; }
+    .left-box { bottom: 10px; right: 3%; top: auto; }
+}

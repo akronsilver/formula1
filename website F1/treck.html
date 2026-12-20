@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 | Tracks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/treck.css">
+</head>
+<body>
+
+    <header class="top-banner">
+        <div class="left-logo-container">
+            <img src="/static/img/f1_logo.png" alt="F1 Logo" class="logo">
+        </div>
+        <div class="banner-text">Tracks</div>
+        <img src="/static/img/redbull_logo.png" alt="Red Bull" class="right-logo">
+    </header>
+
+    <button class="open-btn" onclick="toggleMenu()">☰ </button>
+
+    <div class="sidebar" id="mySidebar">
+        <button class="close-btn" onclick="toggleMenu()">×</button>
+        <a href="/"><img src="/static/img/icon_f1.png" class="menu-icon"> History</a>
+        <a href="/parts"><img src="/static/img/icon_car.png" class="menu-icon"> Parts</a>
+        <a href="/pilots"><img src="/static/img/icon_helmet.png" class="menu-icon"> Pilots</a>
+        <a href="/treck"><img src="/static/img/icon_track.png" class="menu-icon"> Tracks</a>
+    </div>
+
+    <div class="tracks-content">
+        <div class="tracks-list">
+            <div class="track-item" onmouseenter="showTrack('monaco', this)" onclick="clickTrack('monaco', this)">
+                <span class="track-number">01</span>
+                <span class="track-name">Monaco</span>
+            </div>
+            <div class="track-item" onmouseenter="showTrack('monza', this)" onclick="clickTrack('monza', this)">
+                <span class="track-number">02</span>
+                <span class="track-name">Monza</span>
+            </div>
+            <div class="track-item" onmouseenter="showTrack('spa', this)" onclick="clickTrack('spa', this)">
+                <span class="track-number">03</span>
+                <span class="track-name">Spa-Francorchamps</span>
+            </div>
+            <div class="track-item" onmouseenter="showTrack('silverstone', this)" onclick="clickTrack('silverstone', this)">
+                <span class="track-number">04</span>
+                <span class="track-name">Silverstone</span>
+            </div>
+            <div class="track-item" onmouseenter="showTrack('suzuka', this)" onclick="clickTrack('suzuka', this)">
+                <span class="track-number">05</span>
+                <span class="track-name">Suzuka</span>
+            </div>
+        </div>
+
+        <div class="track-display">
+            <img src="/static/img/track_monaco.png" alt="Track" class="track-svg" id="trackImage">
+            <h2 class="track-title" id="trackTitle">MONACO</h2>
+        </div>
+    </div>
+
+    <div class="track-info-plaques" id="trackPlaques">
+        <div class="treck-box box-1">
+            <h3 id="treck-title-1">About the Track</h3>
+            <p id="treck-fact-1"></p>
+        </div>
+        <div class="treck-box box-2">
+            <h3 id="treck-title-2">Records</h3>
+            <p id="treck-fact-2"></p>
+        </div>
+        <div class="treck-box box-3">
+            <h3 id="treck-title-3">Legendary Moments</h3>
+            <p id="treck-fact-3"></p>
+        </div>
+    </div>
+
+    <button class="treck-back-btn" id="treckBackBtn" onclick="closeTrackInfo()">❮ BACK</button>
+
+    <div id="all-track-texts" style="display: none;">
+        <div class="track-text" data-track="monaco">
+            <div class="t1"><h3>About the Track</h3><p>Monaco is the jewel of Formula 1: a 3.337 km street circuit with 19 corners and 78 laps, the shortest track on the calendar. There is no room for error here — a single touch of the wall ends the race. Average speed is around 150 km/h, top speed about 290 km/h, and teams usually run a one-stop strategy. The circuit demands absolute precision from the drivers, and overtaking is incredibly difficult, making track position everything.</p></div>
+            <div class="t2"><h3>Records</h3><p>The lap record is 1:12.909, set by Lewis Hamilton in 2021. Ayrton Senna holds the record for most wins here with six, while Fangio has five poles and Senna nine. The Monaco Grand Prix has been held since 1950, making it one of the oldest and most prestigious races in the championship.</p></div>
+            <div class="t3"><h3>Legendary Moments</h3><p>Senna’s 1992 duel with Mansell, Hill’s 1995 crash, and Schumacher’s 1997 victory starting from 18th place are all part of Monaco’s mythology. The 1984 rain-soaked race, where Senna announced himself, remains one of the most iconic performances in F1 history.</p></div>
+        </div>
+        <div class="track-text" data-track="monza">
+            <div class="t1"><h3>About the Track</h3><p>Monza is the Temple of Speed: a 5.793 km circuit with 11 corners and 53 laps. The fastest track on the calendar, top speed reaches around 360 km/h, average around 240 km/h, and teams usually run a one-stop strategy. Slipstreaming and late braking are the keys to a quick lap. The circuit is set in the royal park of Monza, surrounded by passionate Italian fans who create an unforgettable atmosphere.</p></div>
+            <div class="t2"><h3>Records</h3><p>The lap record is 1:21.046, set by Rubens Barrichello in 2004. Michael Schumacher and Lewis Hamilton share the most wins with five each, while Hamilton holds the most poles with seven. Monza has hosted the Italian Grand Prix since 1950.</p></div>
+            <div class="t3"><h3>Legendary Moments</h3><p>The 1995 race saw Hill crash and Schumacher take the win; in 2008, Sebastian Vettel took his first F1 victory in the rain with Toro Rosso; and in 2019, Charles Leclerc held off Hamilton to win for Ferrari in front of the tifosi.</p></div>
+        </div>
+        <div class="track-text" data-track="spa">
+            <div class="t1"><h3>About the Track</h3><p>Spa is the longest circuit on the calendar: 7.004 km, 19 corners, 44 laps. Eau Rouge and Raidillon are the most famous corners in motorsport, taken flat out. Top speed is around 330 km/h, average around 230 km/h, with one or two pit stops depending on strategy. The circuit is carved into the Ardennes forest, and the unpredictable weather can change the race in minutes.</p></div>
+            <div class="t2"><h3>Records</h3><p>The lap record is 1:46.286, set by Valtteri Bottas in 2018. Ayrton Senna has six wins here, while Schumacher and Hamilton have five each; Hamilton holds the most poles with eight. The Belgian Grand Prix has been held at Spa since 1950.</p></div>
+            <div class="t3"><h3>Legendary Moments</h3><p>The 1998 start crash in torrential rain, the chaotic 2021 race won by Verstappen after a long red flag, and Verstappen’s charge from 14th to win in 2022 — Spa has always delivered drama.</p></div>
+        </div>
+        <div class="track-text" data-track="silverstone">
+            <div class="t1"><h3>About the Track</h3><p>Silverstone is the home of Formula 1: 5.891 km, 18 corners, 52 laps. Fast, flowing corners and unpredictable British weather make it a true driver’s circuit. Top speed is around 330 km/h, average around 230 km/h, usually with one or two pit stops. The circuit is a former World War II airfield, and its high-speed layout punishes any mistake.</p></div>
+            <div class="t2"><h3>Records</h3><p>The lap record is 1:27.097, set by Max Verstappen in 2020. Lewis Hamilton has the most wins here with eight, and seven poles; Jim Clark has five wins. Silverstone hosted the very first World Championship race in 1950.</p></div>
+            <div class="t3"><h3>Legendary Moments</h3><p>Hamilton’s legendary wet-weather win in 2008, the first-ever F1 Sprint in 2021, and Zhou Guanyu’s huge crash at Turn 1 in 2022 followed by Hamilton’s charge through the field — Silverstone never fails to produce drama.</p></div>
+        </div>
+        <div class="track-text" data-track="suzuka">
+            <div class="t1"><h3>About the Track</h3><p>Suzuka is a figure-eight circuit: 5.807 km, 18 corners, 53 laps. The famous 130R and the fast first sector make it a true driver’s track carved into the Japanese hills. Top speed is around 320 km/h, average around 230 km/h, with one or two pit stops. The figure-eight layout means the track crosses over itself, creating unique challenges for drivers and engineers.</p></div>
+            <div class="t2"><h3>Records</h3><p>The lap record is 1:30.983, set by Lewis Hamilton in 2019. Michael Schumacher has the most wins here with six and eight poles; Ayrton Senna has six poles. Suzuka has hosted the Japanese Grand Prix since 1987.</p></div>
+            <div class="t3"><h3>Legendary Moments</h3><p>The 1989 Senna–Prost clash decided the championship, Kimi Räikkönen’s last-lap overtake in 2005 stunned the field, and Max Verstappen clinched his second title here in 2022.</p></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="/static/song.mp3/fon.mp3" loop></audio>
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+/* --- БАЗОВЫЕ НАСТРОЙКИ И ФОН --- */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('img/carbon.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #000;
+}
+
+/* --- ВЕРХНЯЯ ПЛАШКА (БАННЕР) --- */
+.top-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 30;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.left-logo-container {
+    position: relative;
+    transition: all 0.5s ease;
+    z-index: 35;
+}
+
+.top-banner.shifted .left-logo-container {
+    transform: translate(45px, 55px) scale(2);
+    z-index: 50;
+}
+
+.logo {
+    height: 20px;
+    width: auto;
+}
+
+.right-logo {
+    height: 75px;
+    width: auto;
+}
+
+/* --- КНОПКА ОТКРЫТИЯ МЕНЮ --- */
+.open-btn {
+    position: fixed;
+    top: 50px;
+    left: 10px;
+    z-index: 10;
+    background-color: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: sans-serif;
+}
+
+.open-btn:hover {
+    background-color: white;
+    color: black;
+}
+
+/* --- БОКОВОЕ ВЫЕЗЖАЮЩЕЕ МЕНЮ --- */
+.sidebar {
+    position: fixed;
+    top: 40px;
+    left: -300px;
+    width: 250px;
+    height: calc(100vh - 40px);
+    background-color: #0a0a0a;
+    z-index: 20;
+    transition: 0.4s;
+    padding-top: 60px;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: white;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    color: #888;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    font-family: sans-serif;
+    text-transform: uppercase;
+}
+
+.sidebar a:hover {
+    color: white;
+    padding-left: 35px;
+}
+
+.menu-icon {
+    width: 70px;
+    height: 35px;
+    margin-right: 5px;
+    object-fit: contain;
+}
+
+/* --- МАШИНА (АНИМАЦИИ) --- */
+.car-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.car {
+    width: 700px;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+}
+
+.car-start-top-right {
+    transform: translate(100vw, -100vh) scale(0.5) !important;
+    opacity: 0 !important;
+}
+
+.car-center {
+    transform: translate(0, 0) scale(1) !important;
+    opacity: 1 !important;
+}
+
+.car-exit-bottom-left {
+    transform: translate(-100vw, 100vh) scale(0.5) !important;
+    opacity: 0 !important;
+}
+
+.car-start-top-left {
+    transform: translate(-100vw, -100vh) scale(0.5) !important;
+    opacity: 0 !important;
+}
+
+/* --- ТЕКСТ В БАННЕРЕ --- */
+.banner-text {
+    color: #e10600;
+    font-family: 'Racing Sans One', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    font-style: italic;
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 31;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.top-banner.shifted .banner-text {
+    opacity: 1;
+}
+
+/* --- ПЛАШКИ С ИНФОРМАЦИЕЙ --- */
+.info-box {
+    position: fixed;
+    background-color: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95);
+    padding: 12px 15px;
+    color: #e3d5c8;
+    font-family: sans-serif;
+    z-index: 10;
+    border-radius: 4px;
+    width: 315px;
+    box-sizing: border-box;
+    line-height: 1.3;
+    opacity: 1;
+    /* По умолчанию видимы */
+    transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out, border-color 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    height: 120px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #333 #000;
+}
+
+.info-box h3 {
+    margin: 0 0 5px 0;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    transition: color 0.4s ease;
+}
+
+.info-box p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #e3d5c8;
+    line-height: 1.3;
+    word-wrap: break-word;
+    white-space: normal;
+    text-align: left;
+}
+
+/* ТВОИ ПОЗИЦИИ ПЛАШЕК */
+.top-left {
+    top: 70px;
+    left: 250px;
+}
+
+.top-right {
+    top: 160px;
+    right: 30px;
+}
+
+.bottom-left {
+    bottom: 160px;
+    left: 40px;
+}
+
+.bottom-right {
+    bottom: 60px;
+    right: 220px;
+}
+
+.info-box:hover {
+    transform: translateY(-3px) translateX(3px);
+    box-shadow: 0 0 35px rgba(225, 6, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.info-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.info-box::-webkit-scrollbar-track {
+    background: #000;
+    border-radius: 4px;
+}
+
+.info-box::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+
+.info-box::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* --- СТРЕЛКИ КАРУСЕЛИ --- */
+.arrow-btn {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.5);
+    border: none;
+    font-size: 50px;
+    cursor: pointer;
+    z-index: 100;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.arrow-btn:hover {
+    color: #e10600;
+}
+
+.left-arrow {
+    left: 20px;
+}
+
+.right-arrow {
+    right: 20px;
+}
+
+body:has(.sidebar.active) .arrow-btn {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* --- КЛАСС ДЛЯ СКРЫТИЯ СЛАЙДОВ --- */
+.hidden-slide {
+    visibility: hidden;
+    opacity: 0;
+    /* visibility переключается мгновенно в конце (через 1.5s), а opacity плавно */
+    transition: visibility 0s 1.5s, opacity 1.5s ease-in-out;
+}
+
+/* Активный слайд: медленно появляется */
+.slides-container {
+    transition: visibility 0s 0s, opacity 1.5s ease-in-out;
+}
+
+.info-box:hover h3 {
+    color: #e10600;
+    transition: color 0.3s ease;
+}
+
+
+/* =========================================
+   АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ
+   ========================================= */
+@media screen and (max-width: 768px) {
+
+    .car {
+        width: 320px !important;
+    }
+
+    .car-container {
+        top: 40% !important;
+    }
+
+    .arrow-btn {
+        font-size: 40px;
+        top: auto;
+        bottom: 20px;
+    }
+
+    .left-arrow {
+        left: 30px;
+    }
+
+    .right-arrow {
+        right: 30px;
+    }
+
+    .info-box {
+        width: 90% !important;
+        left: 5% !important;
+        right: 5% !important;
+        height: 100px !important;
+        position: absolute;
+    }
+
+    .top-right,
+    .bottom-right {
+        display: none !important;
+    }
+
+    .top-left {
+        top: auto !important;
+        bottom: 130px !important;
+    }
+
+    .bottom-left {
+        top: auto !important;
+        bottom: 20px !important;
+    }
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .menu-icon {
+        width: 40px;
+        height: 25px;
+    }
+
+    .right-logo {
+        height: 40px;
+    }
+}
+
+/* Вводная плашка слева снизу */
+.intro-box-bottom {
+    position: fixed;
+    bottom: 40px; 
+    left: 40px; 
+    width: 350px; /* Ширина плашки, чтобы не лезла под машину */
+    
+    /* Стиль как на первой странице */
+    background-color: #000000; 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95);
+    padding: 15px 20px; 
+    color: #e3d5c8; 
+    font-family: sans-serif;
+    z-index: 10;
+    border-radius: 4px; 
+    box-sizing: border-box; 
+    line-height: 1.4;
+    
+    /* Плавность для эффекта при наведении */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Заголовок */
+.intro-box-bottom h3 {
+    margin: 0 0 5px 0; 
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff; 
+    transition: color 0.3s ease;
+}
+
+/* Текст */
+.intro-box-bottom p {
+    margin: 0;
+    font-size: 13px; 
+    color: #e3d5c8; 
+    line-height: 1.4; 
+}
+
+/* Эффект при наведении (как на главной) */
+.intro-box-bottom:hover {
+    transform: translateY(-3px); 
+    border-color: rgba(255, 255, 255, 0.8); 
+    box-shadow: 0 0 35px rgba(225, 6, 0, 0.4);
+}
+
+.intro-box-bottom:hover h3 {
+    color: #e10600;
+}
+
+@media screen and (max-width: 768px) {
+    /* Меню и баннер */
+    .top-banner { height: 35px; padding: 0 10px; }
+    .logo { height: 16px; }
+    .right-logo { height: 45px; }
+    .banner-text { font-size: 16px; left: 10px; }
+    .open-btn { top: 42px; left: 8px; padding: 6px 12px; font-size: 12px; }
+    .sidebar { width: 220px; padding-top: 50px; }
+    .sidebar a { padding: 12px 18px; font-size: 13px; }
+    .menu-icon { width: 40px; height: 25px; }
+    .close-btn { font-size: 24px; top: 10px; right: 10px; }
+
+    /* Главная страница */
+    .car { width: 80vw; }
+    .car-container { top: 45%; }
+    .arrow-btn { font-size: 30px; bottom: 15px; top: auto; }
+    .left-arrow { left: 20px; }
+    .right-arrow { right: 20px; }
+
+    .old-style-box {
+        width: 42vw;
+        height: 90px;
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+    .old-style-box h3 { font-size: 12px; }
+    .old-style-box p { font-size: 10px; }
+
+    .top-left { top: 55px; left: 10px; }
+    .top-right { top: 55px; right: 10px; }
+    .bottom-left { bottom: 70px; left: 10px; }
+    .bottom-right { bottom: 70px; right: 10px; }
+}

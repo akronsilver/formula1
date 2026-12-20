@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 | Pilots</title>
+    <link href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/pilots.css">
+</head>
+<body>
+
+    <header class="top-banner">
+        <div class="left-logo-container">
+            <img src="/static/img/f1_logo.png" alt="F1 Logo" class="logo">
+        </div>
+        <div class="banner-text">Pilots</div>
+        <img src="/static/img/redbull_logo.png" alt="Red Bull" class="right-logo">
+    </header>
+
+    <button class="open-btn" onclick="toggleMenu()">☰ </button>
+
+    <div class="sidebar" id="mySidebar">
+        <button class="close-btn" onclick="toggleMenu()">×</button>
+        <a href="/"><img src="/static/img/icon_f1.png" class="menu-icon"> History</a>
+        <a href="/parts"><img src="/static/img/icon_car.png" class="menu-icon"> Parts</a>
+        <a href="/pilots"><img src="/static/img/icon_helmet.png" class="menu-icon"> Pilots</a>
+        <a href="/treck"><img src="/static/img/icon_track.png" class="menu-icon"> Tracks</a>
+    </div>
+
+    <div class="pilot-photo-container" id="photoContainer">
+        <img src="/static/img/maks.png" alt="Pilot" class="pilot-main-photo" id="pilotPhoto">
+    </div>
+
+    <div class="pilot-center-text">
+        <h2 id="pilotName">MAX VERSTAPPEN</h2>
+        <p id="pilotTeam">Red Bull Racing</p>
+        <div class="pilot-bottom-carousel">
+            <button class="arrow-btn-pilots" onclick="prevPilot()">❮</button>
+            <div class="names-container">
+                <span id="prevName" class="side-name">LEWIS HAMILTON</span>
+                <span id="currentName" class="center-name">MAX VERSTAPPEN</span>
+                <span id="nextName" class="side-name">CHARLES LECLERC</span>
+            </div>
+            <button class="arrow-btn-pilots" onclick="nextPilot()">❯</button>
+        </div>
+    </div>
+
+    <div class="old-style-box top-box">
+        <h3 id="display-title-top">Max History</h3>
+        <p id="display-fact-top"></p>
+    </div>
+    <div class="old-style-box right-box">
+        <h3 id="display-title-right">F1’s youngest debutant</h3>
+        <p id="display-fact-right"></p>
+    </div>
+    <div class="old-style-box bottom-box">
+        <h3 id="display-title-bottom">First win with Red Bull</h3>
+        <p id="display-fact-bottom"></p>
+    </div>
+    <div class="old-style-box left-box">
+        <h3 id="display-title-left">The 2021 Showdown: Verstappen vs Hamilton</h3>
+        <p id="display-fact-left"></p>
+    </div>
+
+    <div id="all-texts" style="display: none;">
+        <div class="pilot-text" data-pilot="0">
+            <div class="top-box-text">
+                <h3>Max History</h3>
+                <p>Max Verstappen was born on September 30, 1997, in Hasselt, Belgium, and holds dual citizenship — of the Netherlands and Belgium. Speed is in his blood: his father, Jos “Boss” Verstappen, spent eight seasons in Formula 1, was Michael Schumacher’s teammate at Benetton, and made history by miraculously escaping a burning car in the pit lane at Hockenheim in 1994. From the age of four, Jos prepared his son for racing — acting as his coach, manager, and chief mechanic, taking him to Italian karting championships in their own van.</p>
+            </div>
+            <div class="right-box-text">
+                <h3>F1’s youngest debutant</h3>
+                <p>Max Verstappen lived and breathed racing from childhood — his father, a former F1 driver, trained him and took him to the tracks. In 2014, Max secured seven victories in the European F3 Championship and joined the Red Bull Junior Team. As early as October 2014, he took part in practice for the Japanese Grand Prix at the age of 17 years and 3 days, and in March 2015, he made his race debut — he was 17 years and 166 days old. Two weeks later, in Malaysia, he scored his first championship points — at 17 years and 180 days. These records remain unbeaten to this day: Max is still the youngest debutant in Formula 1 history.</p>
+            </div>
+            <div class="bottom-box-text">
+                <h3>First win with Red Bull</h3>
+                <p>In May 2016, Red Bull promoted 18‑year‑old Max from Toro Rosso to the main team — and he won the Spanish Grand Prix in his very first race for them. At 18 years and 228 days, he became the youngest race winner in history. Records kept coming: he was the youngest driver to lead a race and to set the fastest lap in F1 (Brazil 2016, at 19 years and 44 days).</p>
+            </div>
+            <div class="left-box-text">
+                <h3>The 2021 Showdown: Verstappen vs Hamilton</h3>
+                <p>Throughout the season, Verstappen and Hamilton were neck and neck: ahead of the final race in Abu Dhabi, both had exactly 369.5 points. Hamilton held a comfortable lead, but with seven laps to go, Latifi’s crash brought out the safety car — and Hamilton’s advantage vanished. On the restart of the final lap, Max overtook Hamilton and became world champion — the first in Dutch history and one of the youngest in F1 history (24 years old). Mercedes filed two protests — both were dismissed.</p>
+            </div>
+        </div>
+
+        <div class="pilot-text" data-pilot="1">
+            <div class="top-box-text"><h3>Leclerc history</h3><p>Charles Leclerc was born on October 16, 1997, in Monte Carlo, and from childhood he was passionate about racing. His godfather was the father of Jules Bianchi — a Formula 1 driver who died after an accident at the 2014 Japanese Grand Prix — and Jules became a role model for little Charles, whom he strived to emulate all the way. Leclerc was driving go‑karts on the streets of Monaco, the most racing‑oriented city on the planet, before he even learned to read properly.</p></div>
+            <div class="right-box-text"><h3>Racing with a broken heart</h3><p>In 2016, Charles won the GP3 championship, and in 2017, he won the Formula 2 title with ART Grand Prix. But behind these successes lay a tragedy: in June 2017, a few days before his victory in Baku, his father, Hervé Lecointre — a former racing driver who had devoted his entire life to his son’s career — died. Charles found out about this after the finish and lied to his father in their last conversation, saying that he had already won. Two days later, he won that race — right after the funeral.</p></div>
+            <div class="bottom-box-text"><h3>Broken Hopes of the Season 2022</h3><p>In 2022, with the arrival of the new F1‑75 car, Ferrari once again joined the ranks of contenders for the title, and Leclerc secured pole positions and victories in Bahrain, Australia, and Austria. But then a series of tactical mistakes, a crash in Spain due to an engine failure — which, it seemed, should have brought him the title — and the dream faded away. Charles finished the season in second place; for the first time in a long while, Ferrari was once again close to the top, but once again fell short.</p></div>
+            <div class="left-box-text"><h3>Title Leclerc</h3><p>Charles Leclerc has not yet won the world championship title, but his path is already full of serious victories. In 2016, he became the GP3 champion, and in 2017, he won the Formula 2 title, both times with the ART team. These titles showed that he has not just speed, but the ability to consistently win in tough competition.
+
+In Formula 1, his main milestone was 2022: back then, Leclerc led the championship for a long time and was genuinely in contention for the title, but a series of problems — from technical failures to tactical mistakes — left him in second place. That’s how he became the vice‑champion, and this season is remembered not for the numbers, but for how he held his ground when everything wasn’t going according to plan.
+
+A special point on the map is Monaco‑2024. Winning on his home track became something more than just a race for him: for the first time in 93 years, the Monegasque won a home Grand Prix as part of the World Championship. For the fans and for Charles himself, this is almost like a title.
+
+Now Leclerc has 9 wins and 27 pole positions in F‑1. He is still in the race for the main trophy — and his story is precisely about the fact that championship success doesn’t come from a single victory, but…</p></div>
+        </div>
+
+        <div class="pilot-text" data-pilot="2">
+            <div class="top-box-text"><h3>Born into petrol and privilege</h3><p>Lando Norris was born on November 13, 1999, in Bristol, England — the son of a wealthy family whose fortune came from the pension industry and startup investments. There was no racer in his family tree, but there was something better: money, love, and total support. By age seven he was already racing karts, and by fourteen he had won junior karting world titles. His father Adam famously admitted the family spent millions on Lando's junior career — a gamble that eventually paid off like few others in motorsport history.</p></div>
+            <div class="right-box-text"><h3>The junior years: a prodigy in red</h3><p>In 2016 Norris got his first big trophy — the Autosport BRDC Award, given to the most promising young British driver. A year later he won the European F3 Championship with 441 points, and in 2018 he finished runner-up in Formula 2, losing only to George Russell. McLaren had spotted him early: in 2017 he joined the team's young driver programme, and the marriage was sealed</p></div>
+            <div class="bottom-box-text"><h3>Seven years of learning the hard way</h3><p>Norris debuted in F1 in 2019 and finished eleventh in the championship — a quiet start for a loud talent. The wait for a podium lasted until Austria 2020, and the wait for his first win until Miami 2024. Along the way he climbed steadily: seventh in 2022, sixth in 2023, always fast, always smiling, but always asked the same painful question — when will you finally win? The answer came at 24: in 2024 he took four victories and finished the season as vice-champion, having fought Verstappen for the title in the second half of the year.</p></div>
+            <div class="left-box-text"><h3>2025: the year the door finally opened</h3><p>The McLaren was the fastest car on the grid from round one, and Norris won the season opener in Australia. But this was no walk in the park: his teammate Oscar Piastri swept three straight wins and took the championship lead, while Norris crashed into him in Canada and watched the gap grow to 34 points after a cruel engine failure at Zandvoort. Then came the turnaround — Norris beat his teammate in five consecutive races, took pole and victory in Monaco, dominated in Mexico, and won both the sprint and the main race in São Paulo. With three drivers — Norris, Piastri, and a rampant Verstappen — fighting for the title until the very last lap, the finale in Abu Dhabi was one of the tensest in 15 years. Norris needed only a podium; he finished third, beat Verstappen by just two points, and became the 35th world champion in F1 history — the first British McLaren champion since Hamilton in 2008, and the man who ended Verstappen's four-year reign. McLaren completed the golden double, winning the Constructors' Cup for the first time since 1998.</p></div>
+        </div>
+
+        <div class="pilot-text" data-pilot="3">
+            <div class="top-box-text"><h3>A kid with a radio-controlled dream</h3><p>Lewis Hamilton was born on January 7, 1985, in Stevenage — a small town north of London, far from the silver spoons of Monaco. His father Anthony worked three jobs at once to keep young Lewis in karts, and the family motto was simple: no excuses. Lewis was racing radio-controlled cars at five and karts at eight, winning championships against boys from far wealthier families. At ten, he walked up to McLaren boss Ron Dennis at an awards ceremony, told him he would drive for the team one day — and three years later McLaren signed him. It remains one of the most famous promises in motorsport history.</p></div>
+            <div class="right-box-text"><h3>Dream debut, heartbreak, and the crown</h3><p>His debut season was absurd: a podium in his very first race, nine consecutive podiums, four wins — and the title lost by a single point after a rookie mistake in China and a gearbox failure in Brazil. One year later, in 2008, he became champion in Brazil, taking the crown on the very last corner of the very last lap. At 23, he was the youngest world champion in history — a record he held until Verstappen. Then came the long Mercedes years: since 2013 Hamilton rebuilt himself into the most complete driver of his era and added six more titles (2014, 2015, 2017, 2018, 2019, 2020), turning the seventh in 2020 into history — he equaled Schumacher's record of seven championships. The numbers became untouchable: over 100 wins, over 100 poles, more than 200 podiums — every one of those records now belongs to him.</p></div>
+            <div class="bottom-box-text"><h3>Ferrari: the hardest chapter</h3><p>In 2025 Hamilton fulfilled a lifetime dream by moving to Ferrari — and ran straight into a wall. The SF-25 was fragile, and the season became the most painful of his career: no podiums in any of the 24 races, the first Ferrari driver in 44 years to spend a full season without a top-three finish, viral radio messages like "I'm absolutely useless," and sixth place in the championship with 156 points. The only bright spot was a sprint win in China — his first taste of victory in red. Even the stats site could only describe his season as "adaptation, resilience and leadership" rather than results.</p></div>
+            <div class="left-box-text"><h3>2026: the oldest winner on the grid</h3><p>The new regulations era began with the same old problem: Ferrari still chasing, while Mercedes and young Kimi Antonelli dominated. Hamilton endured another frustrating start — until Barcelona in June. With a bold three-stop strategy and a free stop under the Virtual Safety Car, he took his first victory for Ferrari — his 106th career win, his first in 686 days, and, at 41, the oldest Grand Prix winner since Jack Brabham in 1970. The podium — Hamilton, Russell, Norris — was the first all-British top three since 1968. There were more sparks: pole position in Mexico — his first since 2023 and first for Ferrari — followed by a lost win after a turn-four incident, and a runner-up finish in Canada. But the real drama came at the end: Antonelli needed Hamilton to finish fifth or worse at the United States Grand Prix to be crowned champion early — and Hamilton, fighting like it was 2008 again, finished fourth and kept the fight alive. In the end the crown went to the teenager, but Lewis finished fourth in the standings with 275 points, one point ahead of Norris. Not a title — but a season that proved the seven-time champion is not done yet.</p></div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="/static/song.mp3/fon.mp3" loop></audio>
+    <audio id="pilotMusic" src="" loop></audio>
+    <script src="/static/script.js"></script>
+</body>
+</html>

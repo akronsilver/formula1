@@ -1,0 +1,305 @@
+/* --- ФОН СТРАНИЦЫ --- */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; 
+    height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.92)), url('img/garage.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-color: #000;
+}
+
+/* --- МАШИНА СЛЕВА --- */
+.parts-container {
+    position: absolute;
+    top: 50%;
+    left: 0; 
+    transform: translateY(-50%); 
+    width: 100%; 
+    height: 100%;
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center;
+    z-index: 5;
+    padding-left: 5%; 
+}
+
+.cutaway-img {
+    width: 50vw; 
+    max-width: 1000px;
+    height: auto;
+    filter: drop-shadow(20px 20px 30px rgba(0, 0, 0, 0.8));
+    transform: rotate(0deg) translateX(-10%) scale(1);
+    transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out; 
+    animation: driveInFromTopLeft 2s ease-out forwards;
+}
+
+@keyframes driveInFromTopLeft {
+    0% { transform: translate(-100vw, -100vh) scale(0.5); opacity: 0; }
+    100% { transform: rotate(0deg) translateX(-10%) scale(1); opacity: 1; }
+}
+
+/* Анимация уменьшения и исчезновения */
+.fade-out {
+    opacity: 0 !important;
+    transform: rotate(0deg) translateX(-10%) scale(0.7) !important; 
+}
+
+/* --- ПЛАШКА СНИЗУ СЛЕВА --- */
+.intro-box-bottom {
+    position: fixed;
+    bottom: 30px; 
+    left: 30px; 
+    width: 320px; 
+    background-color: #000000; 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95);
+    padding: 15px 20px; 
+    color: #e3d5c8; 
+    font-family: sans-serif;
+    z-index: 10;
+    border-radius: 4px; 
+    box-sizing: border-box; 
+    line-height: 1.4;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out 1.5s forwards; 
+    transition: opacity 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.intro-box-bottom h3 {
+    margin: 0 0 5px 0; 
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff; 
+}
+
+.intro-box-bottom p {
+    margin: 0;
+    font-size: 12px; 
+    color: #e3d5c8; 
+    line-height: 1.4; 
+}
+
+.intro-box-bottom:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 0 35px rgba(225, 6, 0, 0.4);
+}
+
+.hide-intro {
+    opacity: 0 !important;
+    pointer-events: none;
+    animation: none !important;
+}
+
+/* --- КНОПКА ВОЗВРАТА --- */
+.reset-btn {
+    display: block;
+    position: fixed;
+    bottom: 30px; 
+    left: 30px; 
+    width: 320px; 
+    background-color: #000000;
+    color: #e3d5c8;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 15px;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: sans-serif;
+    border-radius: 4px;
+    box-sizing: border-box;
+    z-index: 15; 
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.reset-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.reset-btn:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(225, 6, 0, 0.3);
+}
+
+/* --- ПАНЕЛЬ СПРАВА --- */
+.parts-info-panel {
+    position: fixed;
+    top: 50%;
+    right: 5%; 
+    transform: translateY(-50%);
+    width: 380px; 
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out 1.5s forwards;
+}
+
+.part-text-box {
+    background-color: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 20px 25px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.95), 0 0 20px rgba(225, 6, 0, 0.15); 
+    
+    /* ЖЕСТКИЕ ГРАНИЦЫ: фиксируем высоту */
+    height: 220px; /* Можешь поменять на 200px или 240px, как удобнее */
+    overflow-y: auto; /* Включаем ползунок, если текст не влезает */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    
+    /* Стилизация скроллбара (как на первой странице) */
+    scrollbar-width: thin; 
+    scrollbar-color: #333 #000; 
+}
+
+/* Скроллбар для Chrome/Edge/Safari */
+.part-text-box::-webkit-scrollbar {
+    width: 6px; 
+}
+
+.part-text-box::-webkit-scrollbar-track {
+    background: #000; 
+    border-radius: 4px;
+}
+
+.part-text-box::-webkit-scrollbar-thumb {
+    background: #333; 
+    border-radius: 4px;
+}
+
+.part-text-box::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+}
+
+.part-text-box h2 {
+    color: #e10600;
+    font-family: sans-serif;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.part-text-box p {
+    color: #e3d5c8;
+    font-family: sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.part-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.part-btn {
+    background-color: #000000; 
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8); 
+    color: #e3d5c8; 
+    padding: 12px 15px;
+    font-size: 13px;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: sans-serif;
+    border-radius: 4px; 
+}
+
+.part-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.8); 
+    box-shadow: 0 0 20px rgba(225, 6, 0, 0.3); 
+}
+
+.part-btn.active {
+    color: #ffffff;
+    border-left: 3px solid #e10600; 
+    background-color: #111; 
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@media screen and (max-width: 768px) {
+    .cutaway-img { width: 120vw; }
+    .parts-info-panel {
+        top: auto; bottom: 20px; right: 5%; width: 90%; transform: none;
+    }
+    .part-text-box { min-height: auto; }
+    .part-buttons { grid-template-columns: 1fr; }
+}
+
+/* Скрываем все тексты по умолчанию */
+.part-text-content {
+    display: none;
+}
+
+/* Показываем только активный текст */
+.part-text-content.active {
+    display: block;
+}
+
+@media screen and (max-width: 768px) {
+    /* Машина в разрезе: уменьшаем и поднимаем */
+    .parts-container {
+        top: 35%;
+        padding-left: 0;
+        justify-content: center;
+    }
+    .cutaway-img {
+        width: 95vw;
+        transform: rotate(0deg) translateX(0) scale(1);
+    }
+
+    /* Вводную плашку и кнопку возврата прячем */
+    .intro-box-bottom { display: none; }
+    .reset-btn { display: none; }
+
+    /* Панель с кнопками и текстом вниз */
+    .parts-info-panel {
+        top: auto;
+        bottom: 10px;
+        right: 5%;
+        width: 90%;
+        transform: none;
+        gap: 8px;
+    }
+
+    /* Текстовая плашка компактнее */
+    .part-text-box {
+        height: 120px;
+        min-height: auto;
+        padding: 10px 12px;
+    }
+    .part-text-box h2 { font-size: 15px; margin-bottom: 6px; }
+    .part-text-box p { font-size: 11px; line-height: 1.4; }
+
+    /* Кнопки в одну колонку, мелкие */
+    .part-buttons {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+    .part-btn {
+        padding: 8px 6px;
+        font-size: 11px;
+        text-align: center;
+    }
+}
